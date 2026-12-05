@@ -3,23 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky John | Projects & Research</title>
-<meta name="description" content="Projects and research by Lucky John in computational design, digital fabrication, and responsive systems.">
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="chladni/project.css">
-<script src="portfolio.js?v=2" defer></script>
+<title>Lucky John | Responsive Forms</title>
+<meta name="description" content="Lucky John’s portfolio of experiments in light, sound, and responsive form.">
+<script src="responsive-preview.js?v=8" defer></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17171a;--muted:#555259;--rule:#dedce0}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+header,main,footer{width:min(90rem,calc(100% - 5rem));margin-inline:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
+nav{display:flex;gap:clamp(.8rem,3vw,2.25rem)}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,button:focus-visible{outline:2px solid #7154d1;outline-offset:5px}
+.brand{font-weight:750;letter-spacing:-.035em;text-decoration:none}.nav-link{text-decoration:none}.nav-link:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(12rem,1fr);gap:1.5rem 3rem;align-items:end;padding:clamp(2rem,5vw,5rem) 0 clamp(1.3rem,4vw,3rem)}
+h1,h2,p,figure{margin:0}
+h1{font:500 clamp(3.1rem,8.65vw,9rem)/.87 system-ui,sans-serif;letter-spacing:-.09em}
+.intro p{max-width:25ch;color:var(--muted);font-size:clamp(1rem,1.4vw,1.3rem);padding-bottom:.1rem}
+.stage{position:relative;isolation:isolate;height:clamp(21rem,50vw,44rem);overflow:hidden;background:#151124}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.stage canvas:focus-visible{outline:2px solid #d2baff;outline-offset:-4px}
+.work{margin:clamp(3rem,7vw,7rem) 0}.work h2{font-size:clamp(1.8rem,4vw,3.6rem);font-weight:500;letter-spacing:-.055em;margin-bottom:1.3rem}
+.projects{display:grid;grid-template-columns:1.35fr 1fr;align-items:start;gap:clamp(1rem,3vw,3rem)}
+.project{display:block;text-decoration:none}.project img{width:100%;aspect-ratio:1.55;object-fit:cover;display:block;background:#efedf0}
+.project:last-child img{aspect-ratio:1.35}.project strong{display:block;font-size:1.3rem;margin-top:.65rem}.project:hover strong{text-decoration:underline}.project small{color:var(--muted);font-size:.875rem}
+footer{border-bottom:0;border-top:1px solid var(--rule);font-size:.9rem}
+@media(max-width:42rem){header,main,footer{width:calc(100% - 1.5rem)}.intro,.projects{grid-template-columns:1fr}.intro p{max-width:32ch}.stage{height:clamp(20rem,84vw,29rem)}}
+
+:root{--ink:#eff8ff;--muted:#c0d5e6;--rule:#b0d9ef35;color-scheme:dark}
+body{background:#071525;isolation:isolate}
+.stage{position:fixed;inset:0;height:auto;z-index:-1;background:#071525;pointer-events:none}
+.stage canvas{pointer-events:auto}
+header,main,footer{position:relative;pointer-events:none}
+a,button{pointer-events:auto}
+header{border-color:var(--rule)}
+.intro{min-height:clamp(23rem,72svh,57rem);align-content:center;text-shadow:0 3px 25px #020b1b,0 2px 8px #020b1b}
+.intro p{color:#d8e9f4}
+.work{padding:clamp(1rem,4vw,3rem);background:#071525ed;border:1px solid var(--rule);pointer-events:auto}
+.project img{background:#102a40}
+a:focus-visible,button:focus-visible{outline-color:#7ceadb}
+@media(max-width:42rem){.stage{height:auto}.intro{min-height:66svh}}
+header{justify-content:flex-end}
+nav{align-items:center}
+.profile-link{display:block;border-radius:50%}
+.profile-link img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #b0d9ef66}
+
+.work{margin-block:clamp(4rem,8vw,9rem);padding:0;background:transparent;border:0;pointer-events:none}
+.projects{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.25rem,6vw,6rem)}
+.project{min-width:0;pointer-events:auto;transform:translateY(var(--drift,0px))}
+.project:last-child{margin-top:clamp(1.75rem,9vw,8rem)}
+.project-image{position:relative;overflow:hidden;clip-path:polygon(0 19%, 72% 0, 100% 20%, 100% 75%, 28% 100%, 0 76%);isolation:isolate;background:#102a40}
+.project:last-child .project-image{clip-path:polygon(27% 0, 100% 15%, 100% 78%, 72% 100%, 0 82%, 0 23%)}
+.project:first-child img{object-position:58% 63%}
+.project:last-child img{object-position:52% 45%}
+.project-facet{filter:drop-shadow(var(--facet-x,12px) var(--facet-y,14px) 3px #010711c9)}
+.project-image::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(166deg,#98caff23,#d7f6ff05 49.7%,#b6dcff3b 50%,#07152635 50.4%,#081a3466);mix-blend-mode:multiply}
+.project:last-child .project-image::before{transform:scaleX(-1)}
+.project-image::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--photo-x,50%) var(--photo-y,50%),#b2fff85c,transparent 47%);opacity:0;transition:opacity .25s ease;mix-blend-mode:screen}
+.project:hover .project-image::after,.project:focus-visible .project-image::after{opacity:1}
+.project img{transform:scale(1.035) translate(var(--photo-dx,0px),var(--photo-dy,0px))}
+.project strong,.project small{width:fit-content;display:block;padding:0;text-shadow:0 2px 5px #020813,0 0 13px #020813}
+.project strong,.project small{margin-inline-start:6%}
+.project strong{font-size:clamp(1.35rem,2.5vw,2.4rem);letter-spacing:-.04em;margin-top:.85rem}
+@media(max-width:42rem){.projects{grid-template-columns:1fr}.project:last-child{margin-top:0}.project{transform:none}}
+@media(prefers-reduced-motion:reduce){.project,.project img{transform:none}.project-image::after{transition:none}}
+
+
+.project-image,.project:last-child .project-image{clip-path:none;overflow:visible;background:transparent;perspective:950px;transform:scale(.62);transform-origin:center;clip-path:polygon(0 19%,72% 0,100% 20%,100% 75%,28% 100%,0 76%);transition:transform 1150ms cubic-bezier(.18,.7,.23,1)}
+.project:last-child .project-image{clip-path:polygon(27% 0,100% 15%,100% 78%,72% 100%,0 82%,0 23%)}
+.project:is(:hover,:focus-visible) .project-image{transform:scale(1)}
+.project-image > img{opacity:0}
+.project-image::before,.project-image::after{content:none}
+.paper-leaf{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 var(--end) 0 var(--start));transform-origin:var(--hinge) 50%;transform:translateX(var(--slide)) rotateY(var(--fold));transition:transform 940ms cubic-bezier(.18,.72,.22,1),filter 940ms ease;backface-visibility:hidden}
+.paper-leaf:nth-child(even){filter:brightness(.72)}
+.paper-leaf:nth-child(odd){filter:brightness(.92)}
+.paper-leaf img{height:100%;width:100%;object-fit:cover}
+.paper-leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--photo-x,50%) var(--photo-y,50%),#b2fff851,transparent 50%);opacity:0;transition:opacity .4s ease;mix-blend-mode:screen}
+.project:is(:hover,:focus-visible) .paper-leaf{transform:none;filter:brightness(1);transition-delay:var(--delay)}
+.project:is(:hover,:focus-visible) .paper-leaf::after{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .project-image,.project:last-child .project-image,.paper-leaf{transition:none;transform:none;filter:none}
+}
+</style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="#top">Lucky John</a><nav aria-label="Portfolio"><a href="#current">Current work</a><a href="#past">Past work</a><a href="#research">Research</a><a href="profile.html">Profile</a></nav></header>
-<main id="top">
-<section class="hero"><h1>Projects &amp; Research</h1><p>Experiments in light, sound, and responsive form.</p><a class="button" href="#work">Explore my work</a></section>
-<div id="work">
-<section id="current" class="work-section"><h2>Current work</h2><div class="cards"></div></section>
-<section id="past" class="work-section"><h2>Past projects</h2><div class="cards"></div></section>
-<section id="research" class="work-section"><h2>Research</h2><div class="cards"></div></section>
-</div>
+<div class="stage"><canvas id="field" tabindex="0" aria-label="Interactive kirigami pattern responding to a movable light"></canvas></div>
+<header><nav aria-label="Portfolio"><a class="nav-link" href="#work">Projects</a><a class="profile-link" href="profile.html" aria-label="Profile"><img src="profile.webp" width="44" height="44" alt=""></a></nav></header>
+<main>
+<section id="current" class="intro" aria-labelledby="hero-title">
+<h1 id="hero-title">Responsive Forms</h1>
+<p>Experiments in light, sound, and responsive form.</p>
+</section>
+<section class="work" id="work" aria-label="Projects"><div class="projects">
+<a class="project" id="past" href="solar-flow/index.html"><div class="project-facet"><div class="project-image"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt="Solar Flow adaptive shading installation"><div class="paper-leaf" aria-hidden="true" style="--start:0.000%;--end:83.333%;--hinge:8.333%;--slide:9.167%;--fold:48deg;--delay:150ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:16.667%;--end:66.667%;--hinge:25.000%;--slide:5.500%;--fold:-48deg;--delay:75ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:33.333%;--end:50.000%;--hinge:41.667%;--slide:1.833%;--fold:48deg;--delay:0ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:50.000%;--end:33.333%;--hinge:58.333%;--slide:-1.833%;--fold:-48deg;--delay:0ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:66.667%;--end:16.667%;--hinge:75.000%;--slide:-5.500%;--fold:48deg;--delay:75ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:83.333%;--end:0.000%;--hinge:91.667%;--slide:-9.167%;--fold:-48deg;--delay:150ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div></div></div><strong>Solar Flow</strong><small>Adaptive shading</small></a>
+<a class="project" id="research" href="chladni/index.html"><div class="project-facet"><div class="project-image"><img loading="lazy" src="chladni/prototype-table.webp" alt="White 3D-printed Chladni prototypes"><div class="paper-leaf" aria-hidden="true" style="--start:0.000%;--end:83.333%;--hinge:8.333%;--slide:9.167%;--fold:48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:16.667%;--end:66.667%;--hinge:25.000%;--slide:5.500%;--fold:-48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:33.333%;--end:50.000%;--hinge:41.667%;--slide:1.833%;--fold:48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:50.000%;--end:33.333%;--hinge:58.333%;--slide:-1.833%;--fold:-48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:66.667%;--end:16.667%;--hinge:75.000%;--slide:-5.500%;--fold:48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:83.333%;--end:0.000%;--hinge:91.667%;--slide:-9.167%;--fold:-48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div></div></div><strong>3D Chladni</strong><small>Acoustics and digital fabrication</small></a>
+</div></section>
 </main>
-<footer><span>Lucky John</span><a href="https://github.com/theluckyjuan1">GitHub profile</a></footer>
+<footer><span>Lucky John</span><a href="https://github.com/theluckyjuan1">GitHub</a></footer>
 </body>
 </html>
-

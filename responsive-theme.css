@@ -1,0 +1,21 @@
+:root{color-scheme:dark;--base:#071525;--surface:#10253a;--text:#eff8ff;--ink:var(--text);--muted:#c0d5e6;--accent:#85e5dc;--line:#38536b}
+body.responsive-page{background:radial-gradient(ellipse at 86% 0,#16394d 0%,transparent 36rem),var(--base);color:var(--text);font-family:system-ui,sans-serif}
+.portfolio-nav{width:min(90rem,calc(100% - 3rem));margin-inline:auto;display:flex;justify-content:flex-end;align-items:center;gap:1.35rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.portfolio-nav a{color:var(--text);text-decoration:none}
+.portfolio-nav a:hover{text-decoration:underline}
+.portfolio-avatar{border-radius:50%}
+.portfolio-avatar img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #b0d9ef66}
+.responsive-page h1,.responsive-page h2,.responsive-page h3,.responsive-page .wordmark{font-family:system-ui,sans-serif;letter-spacing:-.055em}
+.responsive-page .bar{background:#0a1a2bea}
+.responsive-page .button{background:var(--accent);color:#09212d}
+.responsive-page .button:hover{background:#b4fff4}
+.responsive-page .profile-hero{background:linear-gradient(120deg,#10253a,#0a192b);border-color:var(--line)}
+.responsive-page .profile-portrait{border:1px solid #b0d9ef66}
+.responsive-page .hero-photo,.responsive-page .viewer,.responsive-page .project-gallery figure,.responsive-page .experiment dl div{background:var(--surface)}
+.responsive-page .viewer canvas{background:radial-gradient(ellipse at center,#1a4260,#09192c 70%)}
+.responsive-page .viewer button,.responsive-page .viewer select,.responsive-page .explorer select{background:#173451;color:var(--text);border-color:var(--line)}
+.responsive-page .hero-copy .subtitle{font-family:system-ui,sans-serif}
+.responsive-page .hero-copy{color:var(--text)}
+.responsive-page .hero:has(.hero-copy)::after{background:linear-gradient(180deg,#071525 2%,#071525e8 24%,#07152558 63%,transparent),linear-gradient(90deg,#071525c9,transparent 80%)}
+.responsive-page :focus-visible{outline:2px solid #85e5dc;outline-offset:4px}
+@media(max-width:42rem){.portfolio-nav{width:calc(100% - 1.5rem)}}
