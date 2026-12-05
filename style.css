@@ -40,3 +40,12 @@ h3 { margin: 0; font-size: 1.2rem; }
 .meta { font-size: .9rem; margin-top: .35rem; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 @media (max-width: 35rem) { .bar, main, footer { width: calc(100% - 2rem); } }
+
+.profile-hero { display: grid; grid-template-columns: clamp(7rem, 20vw, 13rem) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
+.profile-portrait { width: 100%; height: auto; border-radius: 50%; display: block; }
+.profile-hero .profile-role { margin: 0 0 .7rem; color: var(--accent); font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+.profile-hero h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .98; }
+@media (max-width: 40rem) {
+  .profile-hero { grid-template-columns: 1fr; }
+  .profile-portrait { max-width: 8rem; }
+}
