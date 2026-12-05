@@ -83,6 +83,17 @@ nav{align-items:center}
 @media (hover:none),(prefers-reduced-motion:reduce){
   .project-image,.project:last-child .project-image,.paper-leaf{transition:none;transform:none;filter:none}
 }
+
+.collaborations{margin:0 0 clamp(3rem,7vw,6rem);padding-top:1.25rem;border-top:1px solid var(--rule);pointer-events:auto}
+.collaborations h2{font-size:1rem;font-weight:650;color:#d1e1ef;margin-bottom:1rem}
+.collab-preview{display:grid;grid-template-columns:minmax(5.5rem,9rem) 1fr;gap:1rem;align-items:center;width:min(100%,27rem);padding:.65rem;border:1px solid #b0d9ef55;background:#071525e8;text-decoration:none}
+.collab-preview:hover{border-color:#85e5dc}
+.collab-thumb{clip-path:polygon(0 14%,89% 0,100% 15%,100% 84%,10% 100%,0 85%);background:#142a40;aspect-ratio:4/3}
+.collab-thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.75)}
+.collab-preview:hover img,.collab-preview:focus-visible img{filter:none}
+.collab-preview strong,.collab-preview small,.collab-preview span{display:block}
+.collab-preview small,.collab-preview span{font-size:.82rem;color:#c0d5e6}
+.collab-preview span{margin-top:.35rem;color:#85e5dc}
 </style>
 </head>
 <body>
@@ -95,8 +106,15 @@ nav{align-items:center}
 </section>
 <section class="work" id="work" aria-label="Projects"><div class="projects">
 <a class="project" id="past" href="solar-flow/index.html"><div class="project-facet"><div class="project-image"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt="Solar Flow adaptive shading installation"><div class="paper-leaf" aria-hidden="true" style="--start:0.000%;--end:83.333%;--hinge:8.333%;--slide:9.167%;--fold:48deg;--delay:150ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:16.667%;--end:66.667%;--hinge:25.000%;--slide:5.500%;--fold:-48deg;--delay:75ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:33.333%;--end:50.000%;--hinge:41.667%;--slide:1.833%;--fold:48deg;--delay:0ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:50.000%;--end:33.333%;--hinge:58.333%;--slide:-1.833%;--fold:-48deg;--delay:0ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:66.667%;--end:16.667%;--hinge:75.000%;--slide:-5.500%;--fold:48deg;--delay:75ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:83.333%;--end:0.000%;--hinge:91.667%;--slide:-9.167%;--fold:-48deg;--delay:150ms"><img loading="lazy" src="solar-flow/assets/photos/01-solar-flow-hero.jpg" alt=""></div></div></div><strong>Solar Flow</strong><small>Adaptive shading</small></a>
-<a class="project" id="research" href="chladni/index.html"><div class="project-facet"><div class="project-image"><img loading="lazy" src="chladni/prototype-table.webp" alt="White 3D-printed Chladni prototypes"><div class="paper-leaf" aria-hidden="true" style="--start:0.000%;--end:83.333%;--hinge:8.333%;--slide:9.167%;--fold:48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:16.667%;--end:66.667%;--hinge:25.000%;--slide:5.500%;--fold:-48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:33.333%;--end:50.000%;--hinge:41.667%;--slide:1.833%;--fold:48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:50.000%;--end:33.333%;--hinge:58.333%;--slide:-1.833%;--fold:-48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:66.667%;--end:16.667%;--hinge:75.000%;--slide:-5.500%;--fold:48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:83.333%;--end:0.000%;--hinge:91.667%;--slide:-9.167%;--fold:-48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div></div></div><strong>3D Chladni</strong><small>Acoustics and digital fabrication</small></a>
+<a class="project" id="research" href="chladni/index.html"><div class="project-facet"><div class="project-image"><img loading="lazy" src="chladni/prototype-table.webp" alt="White 3D-printed Chladni prototypes"><div class="paper-leaf" aria-hidden="true" style="--start:0.000%;--end:83.333%;--hinge:8.333%;--slide:9.167%;--fold:48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:16.667%;--end:66.667%;--hinge:25.000%;--slide:5.500%;--fold:-48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:33.333%;--end:50.000%;--hinge:41.667%;--slide:1.833%;--fold:48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:50.000%;--end:33.333%;--hinge:58.333%;--slide:-1.833%;--fold:-48deg;--delay:0ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:66.667%;--end:16.667%;--hinge:75.000%;--slide:-5.500%;--fold:48deg;--delay:75ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div><div class="paper-leaf" aria-hidden="true" style="--start:83.333%;--end:0.000%;--hinge:91.667%;--slide:-9.167%;--fold:-48deg;--delay:150ms"><img loading="lazy" src="chladni/prototype-table.webp" alt=""></div></div></div><strong>3D Chladni Project</strong><small>Acoustics and digital fabrication</small></a>
 </div></section>
+<section class="collaborations" aria-labelledby="collaboration-title">
+<h2 id="collaboration-title">Collaborations</h2>
+<a class="collab-preview" href="https://yuliang.space/work/bit-butcher">
+<div class="collab-thumb"><img src="https://yuliang.space/media/bit-butcher-exhibition.webp" loading="lazy" referrerpolicy="no-referrer" alt="Three-screen Bit Butcher LED installation"></div>
+<div><strong>Bit Butcher</strong><small>Interactive installation · Collaborator</small><span>View on Yuliang.space</span></div>
+</a>
+</section>
 </main>
 <footer><span>Lucky John</span><a href="https://github.com/theluckyjuan1">GitHub</a></footer>
 </body>
