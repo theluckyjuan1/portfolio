@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css?v=19">
 <script src="pattern-contours.js?v=2" defer></script>
 <script src="site.js?v=7" defer></script>
-<link rel="stylesheet" href="../responsive-theme.css?v=1">
+<link rel="stylesheet" href="../responsive-theme.css?v=2">
 <style>
 .poster-opening{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17364c,#071525 76%)}
 .poster-opening a{display:block;width:min(100%,max(30rem,calc(100svh - 8.5rem)))}
@@ -40,7 +40,7 @@
 <h1 id="title" class="visually-hidden">Solar Flow</h1>
 <a href="assets/installation-poster.png" aria-label="Open the full-size Solar Flow poster"><img width="1254" height="1254" fetchpriority="high" src="assets/installation-poster.png" alt="Solar Flow poster featuring the teal and amber acrylic panel and its projected pattern"></a>
 </section>
-<section id="prototype" class="section work-intro">
+<section id="prototype" class="section work-intro case-overview">
 <div><p class="eyebrow">The work</p><h2>A panel that changes the light</h2></div>
 <div><p>Solar Flow explores how a transparent surface can vary the light it transmits. As colored water fills channels cut into clear acrylic, overlapping patterns emerge. As the water drains, the panel clears.</p>
 <p>The tabletop installation makes this cycle visible at room scale. Light shines through the two patterned layers, projecting their changing colors and shapes onto the surface behind them.</p>
@@ -58,10 +58,10 @@
 </section>
 <section id="process" class="section">
 <p class="eyebrow">Making Solar Flow</p><h2>From branching lines to a working exhibit</h2>
-<div class="steps">
-<article><img loading="lazy" src="assets/photos/10-solar-flow-acrylic-pattern-study.jpg" alt="Acrylic pattern studies"><h3>Explore the optical effect</h3><p>Early studies considered mist and branching forms inspired by lightning. The design moved toward colored liquid in laser-cut acrylic so the pattern could grow visibly along a defined network. Offset layers explored what happens when separate patterns overlap.</p></article>
-<article><img loading="lazy" src="assets/photos/08-solar-flow-laser-cut-preparation.jpg" alt="Preparation for laser cutting"><h3>Cut and assemble</h3><p>Vector outlines defined an acrylic channel layer enclosed between clear faces. Pattern development balanced open area with enough retained material for bonding and manageable pieces for assembly. Ports linked the panels to the tubing.</p></article>
-<article><img loading="lazy" src="assets/photos/06-solar-flow-electronics-bench.jpg" alt="Electronics and wiring on the workbench"><h3>Control the cycle</h3><p>The ESP32 master and follower communicate over ESP-NOW. The control work introduced manual fill, drain and stop, pump duty adjustment, and a temperature threshold for automatic operation. A reversal delay gives the drive time to switch direction.</p></article>
+<div class="steps case-process">
+<article><img loading="lazy" src="assets/photos/10-solar-flow-acrylic-pattern-study.jpg" alt="Acrylic pattern studies"><div class="case-process-copy"><h3>Explore the optical effect</h3><p>Early studies considered mist and branching forms inspired by lightning. The design moved toward colored liquid in laser-cut acrylic so the pattern could grow visibly along a defined network. Offset layers explored what happens when separate patterns overlap.</p></div></article>
+<article><img loading="lazy" src="assets/photos/08-solar-flow-laser-cut-preparation.jpg" alt="Preparation for laser cutting"><div class="case-process-copy"><h3>Cut and assemble</h3><p>Vector outlines defined an acrylic channel layer enclosed between clear faces. Pattern development balanced open area with enough retained material for bonding and manageable pieces for assembly. Ports linked the panels to the tubing.</p></div></article>
+<article><img loading="lazy" src="assets/photos/06-solar-flow-electronics-bench.jpg" alt="Electronics and wiring on the workbench"><div class="case-process-copy"><h3>Control the cycle</h3><p>The ESP32 master and follower communicate over ESP-NOW. The control work introduced manual fill, drain and stop, pump duty adjustment, and a temperature threshold for automatic operation. A reversal delay gives the drive time to switch direction.</p></div></article>
 </div></section>
 <section id="patterns" class="section patterns">
 <h2>How the cutout patterns evolved</h2>
