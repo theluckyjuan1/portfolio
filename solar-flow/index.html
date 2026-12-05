@@ -26,6 +26,8 @@
 .photo-strip-controls button{display:grid;place-items:center;width:2rem;height:2rem;padding:0}
 .photo-strip-controls button span{width:.55rem;height:.65rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .photo-strip-controls button[data-photo-step="-1"] span{rotate:180deg}
+.responsive-page .flow-solution svg .vent-port{font-size:13px}
+.vent-air-arrow{fill:none;stroke:#94601f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body class="responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
@@ -101,8 +103,8 @@
 </article>
 <article class="flow-sequence">
 <div class="pressure-test" id="pressure-test"><h3>Why the panel bulged</h3>
-<p>This iteration used larger chambers to hold more water. During the fill test, the acrylic faces began to bow outward as pressure built up. With the outlet at the bottom, air displaced by the rising water had difficulty escaping from the high points.</p>
-<p>This led to a design revision that explored moving the outlet to the top right, where air could escape as the panel filled. The lower port could still serve as the return path during draining.</p>
+<p>Water entered through the lower-left inlet. As the panel filled, water covered the lower-right outlet and trapped air in the upper part of the panel. Pressure built up in the trapped air, and the acrylic faces bowed outward.</p>
+
 <div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="pressure-photos" aria-label="Previous filling pressure test photos"><span aria-hidden="true"></span></button><button type="button" data-photo-step="1" aria-controls="pressure-photos" aria-label="Next filling pressure test photos"><span aria-hidden="true"></span></button></div>
 <div id="pressure-photos" class="photo-strip" role="region" aria-label="Filling pressure test photos" tabindex="0">
 <figure><a href="assets/photos/pressure-test-panel.jpg" aria-label="Enlarge pressure test panel photo"><img loading="lazy" src="assets/photos/pressure-test-panel.jpg" width="1205" height="1600" alt="The higher-capacity pattern mounted upright for the fill test."></a><figcaption>The higher-capacity pattern mounted upright for the fill test.</figcaption></figure>
@@ -112,18 +114,20 @@
 <h3>Let air escape from high points</h3>
 <figure>
 <svg viewBox="0 0 480 245" role="img" aria-labelledby="air-title air-desc">
-<title id="air-title">Air evacuation before and after adding a high vent</title>
-<desc id="air-desc">Rising liquid traps a pocket above a side opening. A high connection gives air an upward path to the vent.</desc>
-<text x="20" y="30">Side connection</text><text x="258" y="30">High-point vent</text>
-<path class="flow-water" d="M36 118H134V159H36Z M273 118H372V159H273Z"/>
-<path class="flow-wall" d="M34 160V91Q84 48 136 91V106H194M34 160H136V124H194M270 160V91Q308 58 342 76L436 46M270 160H374V90L441 67"/>
-<ellipse class="flow-air" cx="86" cy="92" rx="28" ry="12"/>
-<path class="flow-arrow" d="M321 95L358 81L423 59M416 72L423 59L408 57"/>
-<text x="38" y="207">Air pocket</text><text x="274" y="207">Air escapes uphill</text>
+<title id="air-title">Bottom outlet compared with an upper-right outlet</title>
+<desc id="air-desc">Both panels fill through a lower-left inlet. In the original, rising water covers the lower-right outlet and traps air in the top of the panel. In the revision, air can escape through the upper-right outlet as water rises.</desc>
+<text x="20" y="29">Original</text><text x="258" y="29">Revised</text>
+<path class="flow-water" d="M13 147H44V108H171V147H211V165H171V174H44V165H13Z M251 147H282V108H409V174H282V165H251Z"/>
+<path class="flow-air" d="M44 76Q104 48 171 76V108H44Z M282 76Q342 48 409 76V108H282Z"/>
+<path class="flow-wall" d="M13 147H44V76Q104 48 171 76V147H211 M13 165H44V174H171V165H211 M251 147H282V76Q342 48 401 73L447 55 M251 165H282V174H409V89L454 71"/>
+<path class="flow-arrow" d="M17 156H68M60 151L68 156L60 161 M255 156H306M298 151L306 156L298 161"/>
+<path class="vent-air-arrow" d="M358 89Q390 90 438 67M427 66L438 67L432 76"/>
+<text x="13" y="195" class="vent-port">Inlet</text><text x="159" y="195" class="vent-port">Outlet</text><text x="251" y="195" class="vent-port">Inlet</text><text x="400" y="45" class="vent-port">Outlet</text>
+<text x="20" y="226">Air trapped above water</text><text x="258" y="226">Air escapes as water rises</text>
 </svg>
 <figcaption>Concept diagram · venting during fill</figcaption>
 </figure>
-<p>The review proposed connecting local high points to the upper outlet and widening narrow links.</p>
+<p>The revised design keeps the inlet at the lower left and moves the outlet to the upper right, giving displaced air a way out as water rises. The review also proposed connecting local high points to that outlet and widening narrow links.</p>
 </div>
 </article>
 </div>
