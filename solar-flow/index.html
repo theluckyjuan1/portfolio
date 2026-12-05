@@ -9,20 +9,22 @@
 <script src="pattern-contours.js" defer></script>
 <script src="site.js?v=6" defer></script>
 <link rel="stylesheet" href="../responsive-theme.css?v=1">
+<style>
+.poster-opening{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17364c,#071525 76%)}
+.poster-opening a{display:block;width:min(100%,max(30rem,calc(100svh - 8.5rem)))}
+.poster-opening img{display:block;width:100%;height:auto}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
 </head>
 <body class="responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
 <header class="bar">
 <a class="wordmark" href="#title">Solar <span>Flow</span></a>
-<nav aria-label="Main navigation"><a href="#prototype">The work</a><a href="#process">Making</a><a href="#patterns">Pattern studies</a><a href="#gallery">Exhibit archive</a></nav>
+<nav aria-label="Main navigation"><a href="#prototype">The work</a><a href="#film">Film</a><a href="#process">Making</a><a href="#patterns">Pattern studies</a><a href="#gallery">Exhibit archive</a></nav>
 </header>
 <main>
-<section class="hero" aria-labelledby="title">
-<div class="hero-copy">
-<p class="eyebrow">Fluid-based adaptive shading installation</p>
-<h1 id="title">Solar<br><span>Flow</span></h1>
-<div class="hero-details"><p class="subtitle">Colored water moves through patterned acrylic, changing the light projected into the room.</p><a class="button" href="#film">Watch the exhibit film</a></div>
-</div>
-<figure class="hero-figure hero-poster"><a href="assets/installation-poster.png" aria-label="Open the full-size Solar Flow poster"><img fetchpriority="high" src="assets/installation-poster.png" alt="Final Solar Flow installation poster, showing the teal and amber acrylic panel and its projection"></a><figcaption>Final installation poster</figcaption></figure>
+<section class="poster-opening" aria-labelledby="title">
+<h1 id="title" class="visually-hidden">Solar Flow</h1>
+<a href="assets/installation-poster.png" aria-label="Open the full-size Solar Flow poster"><img width="1254" height="1254" fetchpriority="high" src="assets/installation-poster.png" alt="Solar Flow poster featuring the teal and amber acrylic panel and its projected pattern"></a>
 </section>
 <section id="prototype" class="section work-intro">
 <div><p class="eyebrow">The work</p><h2>A panel that changes the light</h2></div>
