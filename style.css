@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --ink: #eff6f4;
+  --muted: #b1c5c4;
+  --line: #344849;
+  --accent: #a9f2cd;
+  font: 100%/1.6 system-ui, sans-serif;
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #101c1e; color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .24em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.bar, main, footer { width: min(67rem, calc(100% - 3rem)); margin-inline: auto; }
+.bar, footer, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.5rem; }
+.bar, footer { justify-content: space-between; padding-block: 1.4rem; }
+.bar { border-bottom: 1px solid var(--line); }
+.brand, nav a { color: var(--ink); text-decoration: none; }
+nav a:hover, .brand:hover { text-decoration: underline; }
+.brand { font-weight: 700; }
+.hero {
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 6vw, 5rem);
+  background: radial-gradient(ellipse at top right, #285c51, #16282a 70%);
+}
+h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(3rem, 9vw, 7.5rem); line-height: .98; letter-spacing: -.06em; margin: 0; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1.25rem; }
+h3 { margin: 0; font-size: 1.2rem; }
+.hero p { color: var(--muted); max-width: 38rem; font-size: 1.125rem; margin: 1.5rem 0; }
+.button { display: inline-block; color: #142b23; background: var(--accent); border-radius: .5rem; padding: .65rem 1rem; font-weight: 700; text-decoration: none; }
+.button:hover { background: #d1ffe5; }
+.work-section { padding: 2.75rem 0; border-bottom: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; background: #162528; }
+.card p, .empty, footer { color: var(--muted); }
+.card p:last-child, .empty { margin-bottom: 0; }
+.meta { font-size: .9rem; margin-top: .35rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+@media (max-width: 35rem) { .bar, main, footer { width: calc(100% - 2rem); } }
