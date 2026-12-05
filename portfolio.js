@@ -5,6 +5,12 @@
 //   links: [{ label: "Preprint", url: "https://example.org/preprint" }] }
 const work = [
   {
+    section: "past",
+    title: "Solar Flow",
+    description: "An adaptive shading prototype that moves colored liquid through patterned acrylic to change the light passing through it.",
+    links: [{ label: "View project", url: "./solar-flow/index.html" }],
+  },
+  {
     section: "research",
     title: "Exploring the Acoustic Properties of 3D Chladni Geometries",
     status: "Submitted to a conference · Decision pending",
