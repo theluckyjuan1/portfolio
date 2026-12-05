@@ -10,12 +10,15 @@
 <script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="../responsive-theme.css?v=2">
 <style>
-.poster-opening{--poster-size:min(100vw,calc(100svh - 8.5rem));position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(100svh - 8.5rem);overflow:hidden;background:#394851}
-.poster-opening::before{content:"";position:absolute;inset:-2rem;z-index:-1;background:url("assets/installation-poster.png") center 49%/cover;filter:blur(24px) brightness(.77) saturate(.85)}
-.poster-opening a{display:block;width:var(--poster-size);box-shadow:0 0 4rem #10223165}
-.poster-opening img{display:block;width:100%;height:auto}
-@media(max-width:42rem),(max-height:34rem){
- .poster-opening{--poster-size:100%;min-height:0}
+.poster-opening{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:clamp(1rem,3vw,3rem);background:radial-gradient(ellipse at 12% 50%,#203f50,#071525 75%);border-bottom:1px solid var(--line)}
+.poster-opening a{display:block;width:100%;max-width:60rem;justify-self:center}
+.poster-opening img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.poster-overview{min-width:0;max-width:36rem;padding-block:1rem}
+.poster-overview h2{font-size:clamp(1.9rem,3.7vw,4rem);margin-bottom:1rem}
+.poster-overview p:not(.eyebrow){color:var(--muted)}
+@media(max-width:50rem){
+ .poster-opening{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .poster-overview{max-width:none}
 }
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -75,12 +78,12 @@
 <section class="poster-opening" aria-labelledby="title">
 <h1 id="title" class="visually-hidden">Solar Flow</h1>
 <a href="assets/installation-poster.png" aria-label="Open the full-size Solar Flow poster"><img width="1254" height="1254" fetchpriority="high" src="assets/installation-poster.png" alt="Solar Flow poster featuring the teal and amber acrylic panel and its projected pattern"></a>
-</section>
-<section id="prototype" class="section work-intro case-overview">
+<div id="prototype" class="poster-overview case-overview">
 <div><p class="eyebrow">The work</p><h2>A panel that changes the light</h2></div>
 <div><p>Solar Flow explores how a transparent surface can vary the light it transmits. As colored water fills channels cut into clear acrylic, overlapping patterns emerge. As the water drains, the panel clears.</p>
 <p>The tabletop installation makes this cycle visible at room scale. Light shines through the two patterned layers, projecting their changing colors and shapes onto the surface behind them.</p>
 <dl class="work-details"><div><dt>Medium</dt><dd>Laser-cut acrylic, colored water, light and projection</dd></div><div><dt>Context</dt><dd>CMAA5045 Digital Fabrication · HKUST (Guangzhou)</dd></div></dl></div>
+</div>
 </section>
 <section id="film" class="section film"><div class="section-title"><h2>The installation in motion</h2><a href="assets/solar-flow.mp4">Open film</a></div><video controls playsinline preload="metadata" poster="assets/photos/02-solar-flow-fluid-detail.jpg" src="assets/solar-flow.mp4" aria-label="Solar Flow final exhibit film"></video></section>
 <section id="exhibit-setup" class="section">
