@@ -40,7 +40,7 @@
 .responsive-page .section h2{font-size:clamp(2rem,4vw,3.65rem);max-width:24ch;margin-bottom:1rem}
 .responsive-page .exhibit-layout{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,2vw,1.65rem);margin-top:1rem}
 .exhibit-layout img{aspect-ratio:1.48;object-fit:contain;background:#171b22}
-.responsive-page #process .case-process{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
+.responsive-page #process .case-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
 .responsive-page .case-process article{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding-top:0;border-top:0}
 .responsive-page .case-process article img{aspect-ratio:1.67}
 .responsive-page .case-process h3{margin-bottom:.45rem}
@@ -97,7 +97,7 @@
 </section>
 <section id="process" class="section">
 <p class="eyebrow">Making Solar Flow</p><h2>From branching lines to a working exhibit</h2>
-<div class="steps case-process">
+<div class="case-process">
 <article><img loading="lazy" src="assets/photos/10-solar-flow-acrylic-pattern-study.jpg" alt="Acrylic pattern studies"><div class="case-process-copy"><h3>Explore the optical effect</h3><p>Early studies considered mist and branching forms inspired by lightning. The design moved toward colored liquid in laser-cut acrylic so the pattern could grow visibly along a defined network. Offset layers explored what happens when separate patterns overlap.</p></div></article>
 <article><img loading="lazy" src="assets/photos/08-solar-flow-laser-cut-preparation.jpg" alt="Preparation for laser cutting"><div class="case-process-copy"><h3>Cut and assemble</h3><p>Vector outlines defined an acrylic channel layer enclosed between clear faces. Pattern development balanced open area with enough retained material for bonding and manageable pieces for assembly. Ports linked the panels to the tubing.</p></div></article>
 <article><img loading="lazy" src="assets/photos/06-solar-flow-electronics-bench.jpg" alt="Electronics and wiring on the workbench"><div class="case-process-copy"><h3>Control the cycle</h3><p>The ESP32 master and follower communicate over ESP-NOW. The control work introduced manual fill, drain and stop, pump duty adjustment, and a temperature threshold for automatic operation. A reversal delay gives the drive time to switch direction.</p></div></article>
