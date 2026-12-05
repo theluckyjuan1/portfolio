@@ -13,10 +13,23 @@
 .responsive-page .project-hero{gap:clamp(1.25rem,3vw,2.75rem)}
 .responsive-page .project-hero .hero-photo img{width:100%;height:auto;aspect-ratio:6 / 5;object-fit:cover;object-position:center 65%}
 @media(max-width:48rem){.responsive-page .project-hero .hero-photo img{aspect-ratio:auto}}
+
+.project-hero .hero-photo img,.prototype-gallery img{
+  filter:brightness(1.13) contrast(1.12) saturate(.76) url(#prototype-clarity);
+}
+.project-hero .hero-photo,.prototype-gallery a{
+  box-shadow:0 12px 32px #020a14a0;
+}
+.prototype-gallery a{overflow:hidden}
 </style>
 </head>
 <body class="project responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
 <header class="bar"><a class="brand" href="../index.html#research">theluckyjuan1</a><nav aria-label="Project"><a href="#prototypes">Photos</a><a href="#models">Models</a><a href="#studio">Prints</a><a href="#applications">Applications</a><a href="#experiment">Testing</a><a href="#results">Results</a></nav></header>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<filter id="prototype-clarity" color-interpolation-filters="sRGB">
+<feConvolveMatrix order="3" kernelMatrix="0 -.14 0 -.14 1.56 -.14 0 -.14 0" preserveAlpha="true" edgeMode="duplicate"/>
+</filter>
+</svg>
 <main>
 <section class="project-hero">
 <div>
