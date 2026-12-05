@@ -20,6 +20,11 @@
 }
 .prototype-gallery a{overflow:hidden}
 .project-hero .hero-photo img,.prototype-gallery img{filter:url(#prototype-sharpen)}
+
+.project .uniform-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.uniform-gallery a{display:block;aspect-ratio:4 / 5;min-width:0}
+.uniform-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:45rem){.project .uniform-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="project responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
@@ -43,11 +48,8 @@
 
 <section class="work-section" id="prototypes">
 <div class="section-heading"><h2>Prototype photo gallery</h2><p>See the printed forms together and close up. Select any image to open the original photograph.</p></div>
-<div class="prototype-gallery">
-<div class="prototype-featured">
+<div class="prototype-gallery uniform-gallery">
 <a href="prototype-steps.webp"><img loading="lazy" src="prototype-steps.webp" alt="Three Chladni prototypes displayed on wooden steps" width="464" height="634"></a>
-</div>
-<div class="prototype-details">
 <a href="prototype-opening.webp"><img loading="lazy" src="prototype-opening.webp" alt="Prototype wall with a tall opening" width="228" height="266"></a>
 <a href="prototype-curve.webp"><img loading="lazy" src="prototype-curve.webp" alt="Curved surface around an oval opening" width="229" height="266"></a>
 <a href="prototype-junction.webp"><img loading="lazy" src="prototype-junction.webp" alt="Intersecting surfaces around two openings" width="228" height="264"></a>
@@ -56,7 +58,6 @@
 <a href="prototype-base.webp"><img loading="lazy" src="prototype-base.webp" alt="Printed prototype mounted on a square base" width="260" height="266"></a>
 <a href="prototype-row.webp"><img loading="lazy" src="prototype-row.webp" alt="Row of Chladni prototypes against a warm backdrop" width="275" height="262"></a>
 <a href="prototype-walls.webp"><img loading="lazy" src="prototype-walls.webp" alt="Close-up of adjacent printed walls and openings" width="260" height="262"></a>
-</div>
 </div>
 </section>
 
