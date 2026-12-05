@@ -43,7 +43,9 @@
 .exhibit-layout img{aspect-ratio:1.48;object-fit:contain;background:#171b22}
 .responsive-page #process .case-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
 .responsive-page .case-process article{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding-top:0;border-top:0}
-.responsive-page .case-process article img{aspect-ratio:1.67}
+.responsive-page .case-process article img{width:100%;height:auto;aspect-ratio:5 / 3;object-fit:cover;object-position:center}
+.responsive-page .case-process article:first-child img{object-position:center 60%}
+.responsive-page .case-process article:last-child img{object-position:center 56%}
 .responsive-page .case-process h3{margin-bottom:.45rem}
 .responsive-page .pattern-stage,.responsive-page .pattern-test-stage{margin:1.25rem 0 1.75rem}
 .responsive-page .pattern-stage article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"title photo" "copy photo";align-content:center;align-items:start;column-gap:clamp(1rem,3vw,2.5rem);row-gap:.35rem;grid-template-rows:auto 1fr;border-top-color:var(--line)}
