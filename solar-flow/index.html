@@ -10,9 +10,13 @@
 <script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="../responsive-theme.css?v=2">
 <style>
-.poster-opening{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17364c,#071525 76%)}
-.poster-opening a{display:block;width:min(100%,max(30rem,calc(100svh - 8.5rem)))}
+.poster-opening{--poster-size:min(100vw,calc(100svh - 8.5rem));position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(100svh - 8.5rem);overflow:hidden;background:#394851}
+.poster-opening::before{content:"";position:absolute;inset:-2rem;z-index:-1;background:url("assets/installation-poster.png") center 49%/cover;filter:blur(24px) brightness(.77) saturate(.85)}
+.poster-opening a{display:block;width:var(--poster-size);box-shadow:0 0 4rem #10223165}
 .poster-opening img{display:block;width:100%;height:auto}
+@media(max-width:42rem),(max-height:34rem){
+ .poster-opening{--poster-size:100%;min-height:0}
+}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .flow-studies{grid-template-columns:minmax(0,1fr)}
@@ -28,6 +32,38 @@
 .photo-strip-controls button[data-photo-step="-1"] span{rotate:180deg}
 .responsive-page .flow-solution svg .vent-port{font-size:13px}
 .vent-air-arrow{fill:none;stroke:#94601f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.responsive-page .section{max-width:90rem;padding:clamp(2rem,4vw,3.7rem) clamp(1rem,4vw,3.5rem)}
+.responsive-page .section h2{font-size:clamp(2rem,4vw,3.65rem);max-width:24ch;margin-bottom:1rem}
+.responsive-page .exhibit-layout{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,2vw,1.65rem);margin-top:1rem}
+.exhibit-layout img{aspect-ratio:1.48;object-fit:contain;background:#171b22}
+.responsive-page .case-process{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
+.responsive-page .case-process article{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding-top:0;border-top:0}
+.responsive-page .case-process article img{aspect-ratio:1.67}
+.responsive-page .case-process h3{margin-bottom:.45rem}
+.responsive-page .pattern-stage,.responsive-page .pattern-test-stage{margin:1.25rem 0 1.75rem}
+.responsive-page .pattern-stage article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"title photo" "copy photo";align-content:center;align-items:start;column-gap:clamp(1rem,3vw,2.5rem);row-gap:.35rem;grid-template-rows:auto 1fr;border-top-color:var(--line)}
+.pattern-stage article>h3{grid-area:title;margin:0}
+.pattern-stage article>p{grid-area:copy}
+.responsive-page .pattern-stage figure{grid-area:photo;float:none;width:100%;margin:0;min-width:0}
+.responsive-page .pattern-stage img{aspect-ratio:2.15;object-position:center 61%}
+.responsive-page .flow-studies{gap:1rem;margin-top:1rem}
+.responsive-page .flow-studies .flow-sequence{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);padding:clamp(.8rem,2vw,1.5rem)}
+.responsive-page .flow-sequence .photo-strip{max-width:none;padding-inline:0}
+@media(min-width:56rem){
+ .responsive-page .flow-sequence .photo-strip{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:.6rem;margin-top:1rem}
+ .responsive-page .flow-sequence #pressure-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .responsive-page .flow-sequence .photo-strip-controls{display:none}
+ .responsive-page .flow-sequence .photo-strip img{width:100%;height:auto;max-height:17rem;object-fit:contain;background:#071525}
+}
+@media(max-width:50rem){
+ .responsive-page .flow-studies .flow-sequence,.responsive-page .pattern-stage article{grid-template-columns:minmax(0,1fr)}
+ .responsive-page .pattern-stage article{grid-template-areas:"title" "copy" "photo"}
+ .responsive-page .case-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:36rem){
+ .responsive-page .exhibit-layout,.responsive-page .case-process{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body class="responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
