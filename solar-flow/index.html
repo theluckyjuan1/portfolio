@@ -26,7 +26,8 @@
 .flow-studies .flow-sequence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
 .flow-sequence .drain-test,.flow-sequence .pressure-test{margin:0;padding:0;border:0}
 .flow-solution{min-width:0}
-.flow-solution figure + p{margin-top:1.25rem}
+.flow-solution > figure{margin-top:1rem;width:min(90%,32rem)}
+@media(max-width:50rem){.flow-solution > figure{width:100%}}
 .responsive-page .flow-solution svg text{fill:#152a38;font-weight:650}
 @media(max-width:800px){.flow-studies .flow-sequence{grid-template-columns:minmax(0,1fr)}}
 
@@ -125,6 +126,7 @@
 </div></div>
 <div class="flow-solution">
 <h3>Give liquid a downhill return</h3>
+<p>Linking chamber floors to an inclined collector gives liquid a path back to the lower port.</p>
 <figure>
 <svg viewBox="0 0 480 245" role="img" aria-labelledby="drain-title drain-desc">
 <title id="drain-title">Gravity drainage before and after moving the connection</title>
@@ -138,7 +140,6 @@
 </svg>
 <figcaption>Concept diagram · gravity-assisted draining</figcaption>
 </figure>
-<p>Linking chamber floors to an inclined collector gives liquid a path back to the lower port.</p>
 </div>
 </article>
 <article class="flow-sequence">
@@ -152,6 +153,7 @@
 </div></div>
 <div class="flow-solution">
 <h3>Let air escape from high points</h3>
+<p>The revised design keeps the inlet and outlet on the bottom edge. A separate channel connects the upper-right air space to the bottom-right outlet, giving displaced air a way out as water rises. The review also proposed connecting local high points to that channel and widening narrow links.</p>
 <figure>
 <svg viewBox="0 0 480 255" role="img" aria-labelledby="air-title air-desc">
 <title id="air-title">Bottom ports with and without a high-point air channel</title>
@@ -167,7 +169,6 @@
 </svg>
 <figcaption>Concept diagram · venting during fill</figcaption>
 </figure>
-<p>The revised design keeps the inlet and outlet on the bottom edge. A separate channel connects the upper-right air space to the bottom-right outlet, giving displaced air a way out as water rises. The review also proposed connecting local high points to that channel and widening narrow links.</p>
 </div>
 </article>
 </div>
