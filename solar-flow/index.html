@@ -14,6 +14,12 @@
 .poster-opening a{display:block;width:min(100%,max(30rem,calc(100svh - 8.5rem)))}
 .poster-opening img{display:block;width:100%;height:auto}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.flow-studies{grid-template-columns:minmax(0,1fr)}
+.flow-studies .flow-sequence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+.flow-sequence .drain-test,.flow-sequence .pressure-test{margin:0;padding:0;border:0}
+.flow-solution{min-width:0}
+@media(max-width:800px){.flow-studies .flow-sequence{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
@@ -59,9 +65,17 @@
 </div>
 <section id="hydraulics" class="pattern-test-stage">
 <h3 class="revised-heading">Where the flow stalled</h3>
-<p>Filling and draining exposed different weak points in the cutout geometry. A chamber could hold liquid at its floor or trap air at its ceiling. The diagrams show the design changes explored for each problem.</p>
+<p>Filling and draining exposed different weak points in the cutout geometry. A chamber could hold liquid at its floor or trap air at its ceiling. The test photos show what happened, followed by the design change explored for each problem.</p>
 <div class="flow-studies">
-<article>
+<article class="flow-sequence">
+<div class="drain-test" id="drain-test"><h3>Water left in the cutouts</h3>
+<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="drainage-photos" aria-label="Previous drainage test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="drainage-photos" aria-label="Next drainage test photos">Next</button></div>
+<div id="drainage-photos" class="photo-strip" role="region" aria-label="Drainage test photos" tabindex="0">
+<figure><a href="assets/photos/drain-test-blue.jpg" aria-label="Enlarge blue drainage test photo"><img loading="lazy" src="assets/photos/drain-test-blue.jpg" width="1205" height="1600" alt="Blue water pooled in several chambers of the acrylic cutout."></a><figcaption>Blue water pooled in several chambers of the acrylic cutout.</figcaption></figure>
+<figure><a href="assets/photos/drain-test-layered.jpg" aria-label="Enlarge layered drainage test photo"><img loading="lazy" src="assets/photos/drain-test-layered.jpg" width="1205" height="1600" alt="Blue and yellow water remained visible in the overlapping layers."></a><figcaption>Blue and yellow water remained visible in the overlapping layers.</figcaption></figure>
+<figure><a href="assets/photos/drain-test-yellow.jpg" aria-label="Enlarge yellow drainage test photo"><img loading="lazy" src="assets/photos/drain-test-yellow.jpg" width="1205" height="1600" alt="Yellow water stayed in the corners of several chambers."></a><figcaption>Yellow water stayed in the corners of several chambers.</figcaption></figure>
+</div></div>
+<div class="flow-solution">
 <h3>Give liquid a downhill return</h3>
 <figure>
 <svg viewBox="0 0 480 245" role="img" aria-labelledby="drain-title drain-desc">
@@ -77,15 +91,18 @@
 <figcaption>Concept diagram · gravity-assisted draining</figcaption>
 </figure>
 <p>Linking chamber floors to an inclined collector gives liquid a path back to the lower port. The Eclipse study also moved the outlet to the top right to eliminate a descending leg where fluid could remain.</p>
-<div class="drain-test" id="drain-test"><h4>Water left in the cutouts</h4>
-<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="drainage-photos" aria-label="Previous drainage test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="drainage-photos" aria-label="Next drainage test photos">Next</button></div>
-<div id="drainage-photos" class="photo-strip" role="region" aria-label="Drainage test photos" tabindex="0">
-<figure><a href="assets/photos/drain-test-blue.jpg" aria-label="Enlarge blue drainage test photo"><img loading="lazy" src="assets/photos/drain-test-blue.jpg" width="1205" height="1600" alt="Blue water pooled in several chambers of the acrylic cutout."></a><figcaption>Blue water pooled in several chambers of the acrylic cutout.</figcaption></figure>
-<figure><a href="assets/photos/drain-test-layered.jpg" aria-label="Enlarge layered drainage test photo"><img loading="lazy" src="assets/photos/drain-test-layered.jpg" width="1205" height="1600" alt="Blue and yellow water remained visible in the overlapping layers."></a><figcaption>Blue and yellow water remained visible in the overlapping layers.</figcaption></figure>
-<figure><a href="assets/photos/drain-test-yellow.jpg" aria-label="Enlarge yellow drainage test photo"><img loading="lazy" src="assets/photos/drain-test-yellow.jpg" width="1205" height="1600" alt="Yellow water stayed in the corners of several chambers."></a><figcaption>Yellow water stayed in the corners of several chambers.</figcaption></figure>
-</div></div>
+</div>
 </article>
-<article>
+<article class="flow-sequence">
+<div class="pressure-test" id="pressure-test"><h3>Why the panel bulged</h3>
+<p>This iteration used larger chambers to hold more water. During the fill test, the acrylic faces began to bow outward as pressure built up. With the outlet at the bottom, air displaced by the rising water had difficulty escaping from the high points.</p>
+<p>This led to a design revision that explored moving the outlet to the top right, where air could escape as the panel filled. The lower port could still serve as the return path during draining.</p>
+<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="pressure-photos" aria-label="Previous filling pressure test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="pressure-photos" aria-label="Next filling pressure test photos">Next</button></div>
+<div id="pressure-photos" class="photo-strip" role="region" aria-label="Filling pressure test photos" tabindex="0">
+<figure><a href="assets/photos/pressure-test-panel.jpg" aria-label="Enlarge pressure test panel photo"><img loading="lazy" src="assets/photos/pressure-test-panel.jpg" width="1205" height="1600" alt="The higher-capacity pattern mounted upright for the fill test."></a><figcaption>The higher-capacity pattern mounted upright for the fill test.</figcaption></figure>
+<figure><a href="assets/photos/pressure-test-outlet.jpg" aria-label="Enlarge pressure test outlet photo"><img loading="lazy" src="assets/photos/pressure-test-outlet.jpg" width="1205" height="1600" alt="Close-up of the outlet at the bottom edge of the panel."></a><figcaption>Close-up of the outlet at the bottom edge of the panel.</figcaption></figure>
+</div></div>
+<div class="flow-solution">
 <h3>Let air escape from high points</h3>
 <figure>
 <svg viewBox="0 0 480 245" role="img" aria-labelledby="air-title air-desc">
@@ -101,14 +118,7 @@
 <figcaption>Concept diagram · venting during fill</figcaption>
 </figure>
 <p>A high outlet helps, but each chamber still needs an escape route. The review proposed connecting local high points to the upper outlet and widening narrow links, especially between Dahlia petals. The vent also admits replacement air during draining.</p>
-<div class="pressure-test" id="pressure-test"><h4>Why the panel bulged during filling</h4>
-<p>This iteration used larger chambers to hold more water. During the fill test, the acrylic faces began to bow outward as pressure built up. With the outlet at the bottom, air displaced by the rising water had difficulty escaping from the high points.</p>
-<p>This led to a design revision that explored moving the outlet to the top right, where air could escape as the panel filled. The lower port could still serve as the return path during draining.</p>
-<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="pressure-photos" aria-label="Previous filling pressure test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="pressure-photos" aria-label="Next filling pressure test photos">Next</button></div>
-<div id="pressure-photos" class="photo-strip" role="region" aria-label="Filling pressure test photos" tabindex="0">
-<figure><a href="assets/photos/pressure-test-panel.jpg" aria-label="Enlarge pressure test panel photo"><img loading="lazy" src="assets/photos/pressure-test-panel.jpg" width="1205" height="1600" alt="The higher-capacity pattern mounted upright for the fill test."></a><figcaption>The higher-capacity pattern mounted upright for the fill test.</figcaption></figure>
-<figure><a href="assets/photos/pressure-test-outlet.jpg" aria-label="Enlarge pressure test outlet photo"><img loading="lazy" src="assets/photos/pressure-test-outlet.jpg" width="1205" height="1600" alt="Close-up of the outlet at the bottom edge of the panel."></a><figcaption>Close-up of the outlet at the bottom edge of the panel.</figcaption></figure>
-</div></div>
+</div>
 </article>
 </div>
 <div class="flow-check"><h3>Check the assembled circuit</h3><p>A downhill path in the drawing is only part of the test. Tubing height, vent routing, port restrictions and pump behavior all affect whether a panel clears. The geometry review identified possible routes for liquid and air. Complete clearing still needed bench validation.</p></div>
