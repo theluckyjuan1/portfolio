@@ -1,0 +1,68 @@
+:root {
+  --ink: #232120;
+  --muted: #57534e;
+  --line: #ddd5ca;
+  --accent: #884319;
+  color-scheme: light;
+}
+body { background: #ffffff; }
+.brand { color: var(--accent); }
+.hero { background: radial-gradient(ellipse at 93% 10%, #f6e7d7, #fbf8f4 70%); border-radius: 0; }
+.hero h1 { letter-spacing: -.07em; }
+.card { background: #faf7f2; border-radius: 0; }
+.button { color: #ffffff; border-radius: 0; }
+.button:hover { background: #713514; }
+.project-hero { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: clamp(1.5rem,5vw,4rem); padding: clamp(2rem,8vw,6rem) 0 3rem; }
+.project-hero h1 { font-size: clamp(2.7rem,5.2vw,5.2rem); line-height: .99; letter-spacing: -.055em; margin: .25em 0; }
+.kicker { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; font-size: .875rem; }
+.lede, .section-heading p, .experiment p, figcaption, #controls { color: var(--muted); }
+.lede { max-width: 38ch; margin-bottom: 1.5rem; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; }
+.hero-photo { background: #f8f3ed; border: 1px solid var(--line); padding: .6rem; }
+.hero-photo img { aspect-ratio: 1.9; object-fit: contain; }
+figcaption { font-size: .875rem; margin: .5rem .25rem .2rem; }
+.section-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 1rem 3rem; margin-bottom: 1.4rem; }
+.section-heading h2, .section-heading p { margin: 0; }
+.project .work-section { border-top: 1px solid var(--line); border-bottom: 0; }
+.viewer { background: #f8f5f1; border: 1px solid var(--line); overflow: hidden; }
+.viewer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem; }
+button, select { font: inherit; padding: .35rem .7rem; border: 1px solid #c7b8aa; background: #ffffff; color: var(--ink); }
+button { cursor: pointer; }
+canvas { display: block; width: 100%; height: clamp(18rem,48vw,36rem); background: radial-gradient(ellipse at center,#faf4ed,#eee8e0 68%); touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+canvas:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#controls { margin: .75rem 1rem; font-size: .9rem; }
+#model-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.project-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem .75rem; }
+.project-gallery figure { background: #f8f5f1; padding: .4rem; }
+.project-gallery img { aspect-ratio: 1.9; object-fit: cover; }
+.experiment, .results { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 3rem; }
+.experiment dl { margin: 0; display: grid; gap: .7rem; }
+.experiment dl div { padding: .55rem 1rem; border-left: 2px solid var(--accent); background: #f8f5f1; }
+.experiment dd { margin: 0; font: 1.55rem Georgia,serif; color: var(--accent); }
+.experiment dt, .status { font-size: .9rem; }
+@media (max-width: 48rem) {
+  .project-hero, .section-heading, .experiment, .results { grid-template-columns: 1fr; }
+  .project-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero-photo img { aspect-ratio: 1.75; }
+}
+.results p { color: var(--muted); margin: 0 0 .8rem; }
+.results h2 { margin-bottom: .65rem; }
+.button:focus-visible { outline-offset: 4px; }
+
+.hero-photo img { aspect-ratio: 1.05; object-fit: cover; }
+
+.hero-photo img { aspect-ratio: 541 / 634; object-fit: contain; }
+.prototype-gallery { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: .75rem; align-items: start; }
+.prototype-details { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
+.prototype-featured a, .prototype-details a { display: block; }
+.prototype-featured img, .prototype-details img { display: block; width: 100%; height: auto; object-fit: cover; }
+.prototype-featured img { aspect-ratio: 464 / 634; }
+.prototype-details img { aspect-ratio: 4 / 5; }
+.application-render { max-width: 48rem; }
+@media (max-width: 45rem) {
+  .prototype-gallery { grid-template-columns: minmax(0,1fr); }
+  .prototype-featured { max-width: 24rem; }
+  .prototype-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
