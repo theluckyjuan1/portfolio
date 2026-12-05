@@ -37,7 +37,7 @@
 .responsive-page .section h2{font-size:clamp(2rem,4vw,3.65rem);max-width:24ch;margin-bottom:1rem}
 .responsive-page .exhibit-layout{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,2vw,1.65rem);margin-top:1rem}
 .exhibit-layout img{aspect-ratio:1.48;object-fit:contain;background:#171b22}
-.responsive-page .case-process{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
+.responsive-page #process .case-process{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.75rem);margin-top:1rem}
 .responsive-page .case-process article{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding-top:0;border-top:0}
 .responsive-page .case-process article img{aspect-ratio:1.67}
 .responsive-page .case-process h3{margin-bottom:.45rem}
@@ -59,10 +59,10 @@
 @media(max-width:50rem){
  .responsive-page .flow-studies .flow-sequence,.responsive-page .pattern-stage article{grid-template-columns:minmax(0,1fr)}
  .responsive-page .pattern-stage article{grid-template-areas:"title" "copy" "photo"}
- .responsive-page .case-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .responsive-page #process .case-process{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:36rem){
- .responsive-page .exhibit-layout,.responsive-page .case-process{grid-template-columns:minmax(0,1fr)}
+ .responsive-page .exhibit-layout,.responsive-page #process .case-process{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
