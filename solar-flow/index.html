@@ -21,6 +21,10 @@
 .flow-solution{min-width:0}
 .responsive-page .flow-solution svg text{fill:#152a38;font-weight:650}
 @media(max-width:800px){.flow-studies .flow-sequence{grid-template-columns:minmax(0,1fr)}}
+
+.photo-strip-controls button{display:grid;place-items:center;width:2rem;height:2rem;padding:0}
+.photo-strip-controls button span{width:.55rem;height:.65rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.photo-strip-controls button[data-photo-step="-1"] span{rotate:180deg}
 </style>
 </head>
 <body class="responsive-page"><nav class="portfolio-nav" aria-label="Portfolio"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a class="portfolio-avatar" href="../profile.html" aria-label="Profile"><img src="../profile.webp" width="44" height="44" alt=""></a></nav>
@@ -70,7 +74,7 @@
 <div class="flow-studies">
 <article class="flow-sequence">
 <div class="drain-test" id="drain-test"><h3>Water left in the cutouts</h3>
-<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="drainage-photos" aria-label="Previous drainage test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="drainage-photos" aria-label="Next drainage test photos">Next</button></div>
+<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="drainage-photos" aria-label="Previous drainage test photos"><span aria-hidden="true"></span></button><button type="button" data-photo-step="1" aria-controls="drainage-photos" aria-label="Next drainage test photos"><span aria-hidden="true"></span></button></div>
 <div id="drainage-photos" class="photo-strip" role="region" aria-label="Drainage test photos" tabindex="0">
 <figure><a href="assets/photos/drain-test-blue.jpg" aria-label="Enlarge blue drainage test photo"><img loading="lazy" src="assets/photos/drain-test-blue.jpg" width="1205" height="1600" alt="Blue water pooled in several chambers of the acrylic cutout."></a><figcaption>Blue water pooled in several chambers of the acrylic cutout.</figcaption></figure>
 <figure><a href="assets/photos/drain-test-layered.jpg" aria-label="Enlarge layered drainage test photo"><img loading="lazy" src="assets/photos/drain-test-layered.jpg" width="1205" height="1600" alt="Blue and yellow water remained visible in the overlapping layers."></a><figcaption>Blue and yellow water remained visible in the overlapping layers.</figcaption></figure>
@@ -98,7 +102,7 @@
 <div class="pressure-test" id="pressure-test"><h3>Why the panel bulged</h3>
 <p>This iteration used larger chambers to hold more water. During the fill test, the acrylic faces began to bow outward as pressure built up. With the outlet at the bottom, air displaced by the rising water had difficulty escaping from the high points.</p>
 <p>This led to a design revision that explored moving the outlet to the top right, where air could escape as the panel filled. The lower port could still serve as the return path during draining.</p>
-<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="pressure-photos" aria-label="Previous filling pressure test photos">Previous</button><button type="button" data-photo-step="1" aria-controls="pressure-photos" aria-label="Next filling pressure test photos">Next</button></div>
+<div class="photo-strip-controls" hidden><button type="button" data-photo-step="-1" aria-controls="pressure-photos" aria-label="Previous filling pressure test photos"><span aria-hidden="true"></span></button><button type="button" data-photo-step="1" aria-controls="pressure-photos" aria-label="Next filling pressure test photos"><span aria-hidden="true"></span></button></div>
 <div id="pressure-photos" class="photo-strip" role="region" aria-label="Filling pressure test photos" tabindex="0">
 <figure><a href="assets/photos/pressure-test-panel.jpg" aria-label="Enlarge pressure test panel photo"><img loading="lazy" src="assets/photos/pressure-test-panel.jpg" width="1205" height="1600" alt="The higher-capacity pattern mounted upright for the fill test."></a><figcaption>The higher-capacity pattern mounted upright for the fill test.</figcaption></figure>
 <figure><a href="assets/photos/pressure-test-outlet.jpg" aria-label="Enlarge pressure test outlet photo"><img loading="lazy" src="assets/photos/pressure-test-outlet.jpg" width="1205" height="1600" alt="Close-up of the outlet at the bottom edge of the panel."></a><figcaption>Close-up of the outlet at the bottom edge of the panel.</figcaption></figure>
