@@ -6,8 +6,8 @@
 <meta name="description" content="Solar Flow is an adaptive shading prototype that uses moving colored liquid to change the light passing through patterned acrylic.">
 <title>Solar Flow — Adaptive shading in motion</title>
 <link rel="stylesheet" href="style.css?v=19">
-<script src="pattern-contours.js" defer></script>
-<script src="site.js?v=6" defer></script>
+<script src="pattern-contours.js?v=2" defer></script>
+<script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="../responsive-theme.css?v=1">
 <style>
 .poster-opening{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17364c,#071525 76%)}
@@ -141,9 +141,10 @@
 </article>
 </div>
 <h3 id="revised-patterns" class="revised-heading">Explore the revised cutouts</h3>
+<p>Each revised pattern has a horizontal channel above the acrylic islands. It joins the outlet channel on the right, which leads back to the bottom-right port.</p>
 <p>Compare six 200 × 200 mm drawings across three pattern families. Select a design to see what changed and what still needed testing. Use the relief view to rotate or tilt the cutout.</p>
 <div class="explorer">
-<div><label for="pattern">Cutout study</label><select id="pattern"></select><h3 id="pattern-name">Optic Front</h3><p id="pattern-note"></p></div>
+<div><label for="pattern">Cutout study</label><select id="pattern"></select><h3 id="pattern-name">Chromatic Mosaic C</h3><p id="pattern-note"></p></div>
 <div class="drawing"><canvas id="pattern-image" width="640" height="560" role="img" aria-label="Selected acrylic pattern drawing"></canvas><canvas id="pattern-model" width="640" height="560" hidden aria-label="Rotatable acrylic contour relief"></canvas>
 <div class="view-controls"><button id="view" type="button" aria-pressed="false">Show 3D preview</button><div id="rotation" hidden><label>Rotate <input id="angle" type="range" min="-180" max="180" value="-20"></label><label>Tilt <input id="tilt" type="range" min="15" max="90" value="53"></label><button id="reset-view" type="button">Reset view</button><p>Drag the preview to rotate or tilt it.</p></div></div></div>
 </div><ul id="pattern-library" class="pattern-library" aria-label="All cutout patterns"></ul></section>

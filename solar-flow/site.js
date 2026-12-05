@@ -1,10 +1,10 @@
 const patterns = [
-  ['Optic Front', 'Optic_Front_Hydraulic.svg', 'The front layer uses a curved cellular grid. The hydraulic review proposed adding upper links between selected chambers to give air a clearer route to the outlet.'],
-  ['Optic Back', 'Optic_Back_Hydraulic.svg', 'The companion layer changes the geometry seen through the front. The review identified more restricted connections in this layer that could benefit from widening.'],
   ['Chromatic Mosaic C', 'Pattern_C_Close_Outlet.svg', 'Larger rounded chambers feed a lower collector. C had the strongest downhill and uphill geometric accessibility among the six supplied drawings in the project audit.'],
   ['Chromatic Mosaic D', 'Pattern_D_Close_Outlet.svg', 'This alternate mosaic studies a different chamber layout with the outlet kept close. The review proposed retaining the lower collector while connecting more chamber high points.'],
   ['Fine Dahlia E', 'Pattern_E_Close_Outlet.svg', 'Concentric petals concentrate detail toward the center. Narrow connections between petals raised concerns about flow resistance and air evacuation.'],
-  ['Fine Dahlia F', 'Pattern_F_15deg.svg', 'A 15-degree local petal twist revises the floral geometry. The design study retained the twist and proposed widening selected connections for better flow.']
+  ['Fine Dahlia F', 'Pattern_F_15deg.svg', 'A 15-degree local petal twist revises the floral geometry. The design study retained the twist and proposed widening selected connections for better flow.'],
+  ['Optic A', 'Optic_Front_Hydraulic.svg', 'The front layer uses a curved cellular grid. The hydraulic review proposed adding upper links between selected chambers to give air a clearer route to the outlet.'],
+  ['Optic B', 'Optic_Back_Hydraulic.svg', 'The companion layer changes the geometry seen through the front. The review identified more restricted connections in this layer that could benefit from widening.']
 ];
 const select = document.querySelector('#pattern');
 const drawing = document.querySelector('#pattern-image');
