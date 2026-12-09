@@ -78,7 +78,7 @@ function fillPattern() {
   let cursor = 0;
   const start = performance.now();
   function animate(now) {
-    const depth = lastDepth * (reducedMotion ? 1 : Math.min(1, (now - start) / 3500));
+    const depth = lastDepth * (reducedMotion ? 1 : Math.min(1, (now - start) / 7000));
     while (cursor < tail && distance[queue[cursor]] <= depth) {
       pixels.set([50, 166, 236, 255], queue[cursor++] * 4);
     }
