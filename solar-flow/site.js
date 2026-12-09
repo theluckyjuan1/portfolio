@@ -8,12 +8,9 @@ const patterns = [
 ];
 const select = document.querySelector('#pattern');
 const drawing = document.querySelector('#pattern-image');
-const view = document.querySelector('#view');
-const canvas = document.querySelector('#pattern-model');
-const angle = document.querySelector('#angle');
-const tiltControl = document.querySelector('#tilt');
-const rotation = document.querySelector('#rotation');
-const context = canvas.getContext('2d');
+const fillButton = document.querySelector('#fill-pattern');
+const resetButton = document.querySelector('#reset-fill');
+let fillFrame;
 const contoursByFile = new Map();
 
 patterns.forEach(([name], index) => select.add(new Option(name, index)));
@@ -41,87 +38,74 @@ function renderPlan(target, file) {
   });
 }
 
-function renderRelief(file) {
-  try {
-    const contours = getContours(file);
-    const radians = Number(angle.value) * Math.PI / 180;
-    const scale = 1.75;
-    const cos = Math.cos(radians) * scale;
-    const sin = Math.sin(radians) * scale;
-    const tilt = Math.sin(Number(tiltControl.value) * Math.PI / 180);
-    context.resetTransform();
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    // Project identical cross-sections at successive heights to show the acrylic edge.
-    for (let depth = 19; depth >= 0; depth--) {
-      context.setTransform(cos, sin * tilt, -sin, cos * tilt,
-        320 - 100 * (cos - sin), 265 - 100 * (sin + cos) * tilt + depth);
-      context.fillStyle = depth === 0 ? '#268895' : '#185764';
-      context.strokeStyle = '#194b52';
-      context.lineWidth = .45;
-      contours.forEach(path => {
-        context.fill(path, 'evenodd');
-        if (depth === 0) context.stroke(path);
-      });
-    }
-  } catch {
-    context.resetTransform();
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = '#194b52';
-    context.font = '20px system-ui';
-    context.fillText('Relief unavailable. Switch to the plan view.', 32, 280);
+function fillPattern() {
+  resetFill();
+  const context = drawing.getContext('2d');
+  const width = drawing.width, height = drawing.height;
+  const size = Math.min(width, height) * .84;
+  const left = (width - size) / 2, top = (height - size) / 2;
+  const image = context.getImageData(0, 0, width, height);
+  const pixels = image.data;
+  const queue = new Int32Array(width * height);
+  const distance = new Int32Array(width * height);
+  distance.fill(-1);
+  let head = 0, tail = 0;
+  const minX = Math.ceil(left + 1), maxX = Math.floor(left + size - 1);
+  const minY = Math.ceil(top + 1), maxY = Math.floor(top + size - 1);
+
+  function visit(x, y, depth) {
+    if (x < minX || x > maxX || y < minY || y > maxY) return;
+    const index = y * width + x;
+    if (distance[index] !== -1 || pixels[index * 4 + 3] !== 0) return;
+    distance[index] = depth;
+    queue[tail++] = index;
   }
+
+  // Seed the opening at the bottom-left port.
+  for (let x = Math.ceil(left + size * .07); x <= left + size * .16; x++) visit(x, maxY, 0);
+  while (head < tail) {
+    const index = queue[head++];
+    const x = index % width, y = Math.floor(index / width);
+    const depth = distance[index] + 1;
+    visit(x - 1, y, depth);
+    visit(x + 1, y, depth);
+    visit(x, y - 1, depth);
+    visit(x, y + 1, depth);
+  }
+  if (!tail) return;
+  const lastDepth = distance[queue[tail - 1]];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cursor = 0;
+  const start = performance.now();
+  function animate(now) {
+    const depth = lastDepth * (reducedMotion ? 1 : Math.min(1, (now - start) / 3500));
+    while (cursor < tail && distance[queue[cursor]] <= depth) {
+      pixels.set([50, 166, 236, 255], queue[cursor++] * 4);
+    }
+    context.putImageData(image, 0, 0);
+    if (cursor < tail) fillFrame = requestAnimationFrame(animate);
+  }
+  fillFrame = requestAnimationFrame(animate);
+}
+
+function resetFill() {
+  cancelAnimationFrame(fillFrame);
+  renderPlan(drawing, patterns[select.value][1]);
 }
 
 function updatePattern() {
   const [name, file, note] = patterns[select.value];
-  renderPlan(drawing, file);
+  resetFill();
   drawing.setAttribute('aria-label', name + ' acrylic channel plan');
   document.querySelector('#pattern-name').textContent = name;
   document.querySelector('#pattern-note').textContent = note;
   libraryButtons.forEach((button, index) => {
     button.setAttribute('aria-pressed', String(index === select.selectedIndex));
   });
-  if (!canvas.hidden) renderRelief(file);
 }
 select.addEventListener('change', updatePattern);
-view.addEventListener('click', () => {
-  const showRelief = canvas.hidden;
-  canvas.hidden = !showRelief;
-  rotation.hidden = !showRelief;
-  drawing.hidden = showRelief;
-  view.setAttribute('aria-pressed', String(showRelief));
-  view.textContent = showRelief ? 'Show plan view' : 'Show 3D preview';
-  if (showRelief) renderRelief(patterns[select.value][1]);
-});
-function updateView() {
-  renderRelief(patterns[select.value][1]);
-}
-
-angle.addEventListener('input', updateView);
-tiltControl.addEventListener('input', updateView);
-document.querySelector('#reset-view').addEventListener('click', () => {
-  angle.value = angle.defaultValue;
-  tiltControl.value = tiltControl.defaultValue;
-  updateView();
-});
-
-let dragStart;
-canvas.addEventListener('pointerdown', event => {
-  if (dragStart || event.button !== 0) return;
-  canvas.setPointerCapture(event.pointerId);
-  dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY,
-    angle: Number(angle.value), tilt: Number(tiltControl.value) };
-});
-canvas.addEventListener('pointermove', event => {
-  if (dragStart?.id !== event.pointerId) return;
-  const nextAngle = dragStart.angle + (event.clientX - dragStart.x) * .8;
-  angle.value = ((nextAngle + 180) % 360 + 360) % 360 - 180;
-  tiltControl.value = dragStart.tilt - (event.clientY - dragStart.y) * .55;
-  updateView();
-});
-canvas.addEventListener('lostpointercapture', event => {
-  if (dragStart?.id === event.pointerId) dragStart = undefined;
-});
+fillButton.addEventListener('click', fillPattern);
+resetButton.addEventListener('click', resetFill);
 
 const library = document.querySelector('#pattern-library');
 const libraryButtons = patterns.map(([name, file], index) => {
