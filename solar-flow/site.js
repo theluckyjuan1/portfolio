@@ -131,40 +131,6 @@ const libraryButtons = patterns.map(([name, file], index) => {
 });
 updatePattern();
 
-const photos = [
-  ['hero', 'Solar Flow exhibit'],
-  ['fluid-detail', 'Colored fluid in the acrylic channels'],
-  ['installation', 'Tabletop installation'],
-  ['hardware', 'Prototype hardware'],
-  ['test-setup', 'Flow test setup'],
-  ['electronics-bench', 'Control electronics on the workbench'],
-  ['fluid-connection', 'Panel fluid connection'],
-  ['laser-cut-preparation', 'Laser-cut preparation'],
-  ['cut-patterns', 'Cut acrylic patterns'],
-  ['acrylic-pattern-study', 'Acrylic pattern study']
-];
-const gallery = document.querySelector('#photos');
-const photoDialog = document.querySelector('#photo-dialog');
-photos.forEach(([slug, caption], index) => {
-  const file = 'assets/photos/' + String(index + 1).padStart(2, '0') + '-solar-flow-' + slug + '.jpg';
-  const button = document.createElement('button');
-  const image = document.createElement('img');
-  const label = document.createElement('span');
-  image.src = file;
-  image.alt = '';
-  image.loading = 'lazy';
-  label.textContent = caption;
-  button.append(image, label);
-  gallery.append(button);
-  button.addEventListener('click', () => {
-    const full = photoDialog.querySelector('img');
-    full.src = file;
-    full.alt = caption;
-    photoDialog.querySelector('p').textContent = caption;
-    photoDialog.showModal();
-  });
-});
-
 document.querySelectorAll('.photo-strip').forEach(strip => {
   const controls = strip.previousElementSibling;
   const [previous, next] = controls.querySelectorAll('button');
